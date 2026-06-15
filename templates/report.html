@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Opportunity Hunter Daily Report</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+            color: #1f2937;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 680px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e5e7eb;
+        }
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            padding: 32px 24px;
+            text-align: center;
+            color: #ffffff;
+        }
+        .header h1 {
+            margin: 0 0 8px 0;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .header .date-badge {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+        }
+        .content {
+            padding: 24px;
+        }
+        .summary-card {
+            background: linear-gradient(to right, #f8fafc, #f1f5f9);
+            border-left: 4px solid #6366f1;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 28px;
+            border-top: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .summary-card h2 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            color: #4338ca;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+        }
+        .summary-card p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #4b5563;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 32px 0 16px 0;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 8px;
+        }
+        .section-icon {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            border-color: #d1d5db;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        .opp-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 4px 0;
+            color: #111827;
+            line-height: 1.3;
+        }
+        .opp-title a {
+            color: #111827;
+            text-decoration: none;
+        }
+        .opp-title a:hover {
+            color: #4f46e5;
+            text-decoration: underline;
+        }
+        .opp-company {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4f46e5;
+            margin-bottom: 4px;
+        }
+        .opp-details {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+        .opp-badges {
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            display: inline-block;
+            text-transform: capitalize;
+        }
+        /* Category Badges */
+        .badge-software { background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+        .badge-ai { background-color: #faf5ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+        .badge-data { background-color: #fff7ed; color: #9a3412; border: 1px solid #ffedd5; }
+        .badge-cloud { background-color: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .badge-general { background-color: #f9fafb; color: #374151; border: 1px solid #e5e7eb; }
+        
+        /* Score Badge */
+        .badge-score {
+            background-color: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        .badge-score-high {
+            background-color: #faf5ff;
+            color: #6b21a8;
+            border: 1px solid #e9d5ff;
+            font-weight: 700;
+            box-shadow: 0 0 4px rgba(124, 58, 237, 0.1);
+        }
+        
+        /* Deadline Warning Badge */
+        .badge-deadline {
+            background-color: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            font-weight: bold;
+        }
+        
+        .opp-description {
+            font-size: 13.5px;
+            color: #4b5563;
+            line-height: 1.5;
+            margin: 0 0 16px 0;
+        }
+        .opp-skills {
+            font-size: 11px;
+            color: #6b7280;
+            background-color: #f9fafb;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            border: 1px solid #f3f4f6;
+        }
+        .opp-skills strong {
+            color: #4b5563;
+        }
+        .apply-btn {
+            display: inline-block;
+            background-color: #4f46e5;
+            color: #ffffff !important;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+        .apply-btn:hover {
+            background-color: #4338ca;
+        }
+        .no-opps {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6b7280;
+            font-size: 14px;
+            background-color: #f9fafb;
+            border: 1px dashed #e5e7eb;
+            border-radius: 12px;
+        }
+        .footer {
+            background-color: #f9fafb;
+            padding: 24px;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+            font-size: 12px;
+            color: #9ca3af;
+            line-height: 1.6;
+        }
+        .footer a {
+            color: #6366f1;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Opportunity Hunter Daily</h1>
+            <div class="date-badge">{{ date }}</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Market & Resume Match Summary -->
+            <div class="summary-card">
+                <h2>Market & Resume Analysis</h2>
+                <p>{{ summary }}</p>
+            </div>
+
+            <!-- Free Certifications -->
+            <div class="section-title">
+                <span class="section-icon">🎓</span> Free Certifications
+            </div>
+            {% if has_certifications %}
+                {% for cert in certifications %}
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="{{ cert.url }}" target="_blank">{{ cert.title }}</a></h3>
+                            <div class="opp-company">Issuer: {{ cert.company }}</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">Certification</span>
+                        <span class="badge badge-score {% if cert.score >= 8.5 %}badge-score-high{% endif %}">Match Score: {{ cert.score }}/10</span>
+                        {% if cert.deadline_alert %}
+                            <span class="badge badge-deadline">⚠️ {{ cert.deadline_alert }}</span>
+                        {% endif %}
+                    </div>
+                    <p class="opp-description">{{ cert.description }}</p>
+                    {% if cert.skills %}
+                    <div class="opp-skills">
+                        <strong>Targeted Skills:</strong> {{ cert.skills }}
+                    </div>
+                    {% endif %}
+                    <a href="{{ cert.url }}" class="apply-btn" target="_blank">Access Course</a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-opps">
+                    No new free certification opportunities matched your filters today.
+                </div>
+            {% endif %}
+
+            <!-- Internships -->
+            <div class="section-title">
+                <span class="section-icon">💼</span> Internships
+            </div>
+            {% if has_internships %}
+                {% for intern in internships %}
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="{{ intern.url }}" target="_blank">{{ intern.title }}</a></h3>
+                            <div class="opp-company">{{ intern.company }}</div>
+                            <div class="opp-details">📍 {{ intern.location }}</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge {% if intern.category == 'AI / ML' %}badge-ai{% elif intern.category == 'Data Science' %}badge-data{% elif intern.category == 'Cloud / DevOps' %}badge-cloud{% else %}badge-software{% endif %}">{{ intern.category }}</span>
+                        <span class="badge badge-score {% if intern.score >= 8.5 %}badge-score-high{% endif %}">Match Score: {{ intern.score }}/10</span>
+                        {% if intern.deadline_alert %}
+                            <span class="badge badge-deadline">⚠️ {{ intern.deadline_alert }}</span>
+                        {% endif %}
+                    </div>
+                    <p class="opp-description">{{ intern.description }}</p>
+                    {% if intern.skills %}
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> {{ intern.skills }}
+                    </div>
+                    {% endif %}
+                    <a href="{{ intern.url }}" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-opps">
+                    No new internship opportunities matched your filters today.
+                </div>
+            {% endif %}
+
+            <!-- Graduate / New Grad Programs -->
+            <div class="section-title">
+                <span class="section-icon">🚀</span> Graduate & New Grad Programs
+            </div>
+            {% if has_graduate_programs %}
+                {% for grad in graduate_programs %}
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="{{ grad.url }}" target="_blank">{{ grad.title }}</a></h3>
+                            <div class="opp-company">{{ grad.company }}</div>
+                            <div class="opp-details">📍 {{ grad.location }}</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge {% if grad.category == 'AI / ML' %}badge-ai{% elif grad.category == 'Data Science' %}badge-data{% elif grad.category == 'Cloud / DevOps' %}badge-cloud{% else %}badge-software{% endif %}">{{ grad.category }}</span>
+                        <span class="badge badge-score {% if grad.score >= 8.5 %}badge-score-high{% endif %}">Match Score: {{ grad.score }}/10</span>
+                        {% if grad.deadline_alert %}
+                            <span class="badge badge-deadline">⚠️ {{ grad.deadline_alert }}</span>
+                        {% endif %}
+                    </div>
+                    <p class="opp-description">{{ grad.description }}</p>
+                    {% if grad.skills %}
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> {{ grad.skills }}
+                    </div>
+                    {% endif %}
+                    <a href="{{ grad.url }}" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="no-opps">
+                    No new graduate opportunities matched your filters today.
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Sent by <strong>Opportunity Hunter Agent</strong>.<br>
+            Running autonomously on GitHub Actions daily.</p>
+            <p>To modify your career profile or resume, update the <code>resume.md</code> file in your GitHub repository.</p>
+        </div>
+    </div>
+</body>
+</html>

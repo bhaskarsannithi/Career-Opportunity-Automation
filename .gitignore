@@ -1,0 +1,26 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+venv/
+ENV/
+env/
+
+__pycache__/
+data/*.db
+*.sqlite
+# Database files (only ignore local sqlite dev copies if we have them,
+# but we want to allow data/sent_opportunities.db.
+# So we do NOT ignore *.db generally, or we explicitly allow it.)
+# To avoid ignoring the production SQLite database, we do not ignore data/sent_opportunities.db.
+# We can ignore other sqlite databases:
+*.sqlite
+local_test.db
+
+# OS files
+.DS_Store
+Thumbs.db

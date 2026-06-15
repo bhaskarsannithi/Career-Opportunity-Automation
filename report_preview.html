@@ -1,0 +1,2398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Opportunity Hunter Daily Report</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+            color: #1f2937;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 680px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e5e7eb;
+        }
+        .header {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            padding: 32px 24px;
+            text-align: center;
+            color: #ffffff;
+        }
+        .header h1 {
+            margin: 0 0 8px 0;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .header .date-badge {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+        }
+        .content {
+            padding: 24px;
+        }
+        .summary-card {
+            background: linear-gradient(to right, #f8fafc, #f1f5f9);
+            border-left: 4px solid #6366f1;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 28px;
+            border-top: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .summary-card h2 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            color: #4338ca;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+        }
+        .summary-card p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #4b5563;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 32px 0 16px 0;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 8px;
+        }
+        .section-icon {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+            border-color: #d1d5db;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        .opp-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 4px 0;
+            color: #111827;
+            line-height: 1.3;
+        }
+        .opp-title a {
+            color: #111827;
+            text-decoration: none;
+        }
+        .opp-title a:hover {
+            color: #4f46e5;
+            text-decoration: underline;
+        }
+        .opp-company {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4f46e5;
+            margin-bottom: 4px;
+        }
+        .opp-details {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+        .opp-badges {
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            display: inline-block;
+            text-transform: capitalize;
+        }
+        /* Category Badges */
+        .badge-software { background-color: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+        .badge-ai { background-color: #faf5ff; color: #6b21a8; border: 1px solid #e9d5ff; }
+        .badge-data { background-color: #fff7ed; color: #9a3412; border: 1px solid #ffedd5; }
+        .badge-cloud { background-color: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .badge-general { background-color: #f9fafb; color: #374151; border: 1px solid #e5e7eb; }
+        
+        /* Score Badge */
+        .badge-score {
+            background-color: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        .badge-score-high {
+            background-color: #faf5ff;
+            color: #6b21a8;
+            border: 1px solid #e9d5ff;
+            font-weight: 700;
+            box-shadow: 0 0 4px rgba(124, 58, 237, 0.1);
+        }
+        
+        /* Deadline Warning Badge */
+        .badge-deadline {
+            background-color: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            font-weight: bold;
+        }
+        
+        .opp-description {
+            font-size: 13.5px;
+            color: #4b5563;
+            line-height: 1.5;
+            margin: 0 0 16px 0;
+        }
+        .opp-skills {
+            font-size: 11px;
+            color: #6b7280;
+            background-color: #f9fafb;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            border: 1px solid #f3f4f6;
+        }
+        .opp-skills strong {
+            color: #4b5563;
+        }
+        .apply-btn {
+            display: inline-block;
+            background-color: #4f46e5;
+            color: #ffffff !important;
+            padding: 8px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+        .apply-btn:hover {
+            background-color: #4338ca;
+        }
+        .no-opps {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6b7280;
+            font-size: 14px;
+            background-color: #f9fafb;
+            border: 1px dashed #e5e7eb;
+            border-radius: 12px;
+        }
+        .footer {
+            background-color: #f9fafb;
+            padding: 24px;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+            font-size: 12px;
+            color: #9ca3af;
+            line-height: 1.6;
+        }
+        .footer a {
+            color: #6366f1;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Opportunity Hunter Daily</h1>
+            <div class="date-badge">June 15, 2026</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Market & Resume Match Summary -->
+            <div class="summary-card">
+                <h2>Market & Resume Analysis</h2>
+                <p>Here is your daily update of tech opportunities. (Fallback scoring active)</p>
+            </div>
+
+            <!-- Free Certifications -->
+            <div class="section-title">
+                <span class="section-icon">🎓</span> Free Certifications
+            </div>
+            
+                <div class="no-opps">
+                    No new free certification opportunities matched your filters today.
+                </div>
+            
+
+            <!-- Internships -->
+            <div class="section-title">
+                <span class="section-icon">💼</span> Internships
+            </div>
+            
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://apply.deloitte.com/en_US/careers/JobDetail/Hiring-our-Heroes-Fellowship-12-week-program-AI-Engineering/356045" target="_blank">Hiring Our Heroes Fellowship - AI & Engineering</a></h3>
+                            <div class="opp-company">Deloitte</div>
+                            <div class="opp-details">📍 Atlanta, GA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://apply.deloitte.com/en_US/careers/JobDetail/Hiring-our-Heroes-Fellowship-12-week-program-AI-Engineering/356045" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://ekmu.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_6009/job/23431" target="_blank">Systems Developer Apprentice</a></h3>
+                            <div class="opp-company">Fife Council</div>
+                            <div class="opp-details">📍 Edinburgh, UK</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://ekmu.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_6009/job/23431" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs.jobvite.com/metropolitantransportationauthority/job/oVkxxfw3?nl=1&nl=1&fr=false" target="_blank">Application Developer 1 - Peoplesoft - Tcu</a></h3>
+                            <div class="opp-company">Metropolitan Transportation Authority</div>
+                            <div class="opp-details">📍 NYC</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://jobs.jobvite.com/metropolitantransportationauthority/job/oVkxxfw3?nl=1&nl=1&fr=false" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://job-boards.greenhouse.io/mthreerecruitingportal/jobs/4597297006" target="_blank">Technology Talent Programme</a></h3>
+                            <div class="opp-company">mthree</div>
+                            <div class="opp-details">📍 Letchworth Garden City, UK</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://job-boards.greenhouse.io/mthreerecruitingportal/jobs/4597297006" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://psu.wd1.myworkdayjobs.com/PSU_Staff/job/Penn-State-Berks/Part-Time---Science---Summer-Research_REQ_0000079403-1" target="_blank">Science</a></h3>
+                            <div class="opp-company">Pennsylvania State University</div>
+                            <div class="opp-details">📍 Reading, PA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://psu.wd1.myworkdayjobs.com/PSU_Staff/job/Penn-State-Berks/Part-Time---Science---Summer-Research_REQ_0000079403-1" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://primerica.wd1.myworkdayjobs.com/pri/job/Duluth-GA/Fraud-Analyst-Intern_R-234062026" target="_blank">Fraud Analyst Intern</a></h3>
+                            <div class="opp-company">Primerica</div>
+                            <div class="opp-details">📍 Duluth, GA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://primerica.wd1.myworkdayjobs.com/pri/job/Duluth-GA/Fraud-Analyst-Intern_R-234062026" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://merceruniversity.wd1.myworkdayjobs.com/student/job/Macon-Campus/Archival-digitization_JR102883" target="_blank">Archival Digitization</a></h3>
+                            <div class="opp-company">Mercer University</div>
+                            <div class="opp-details">📍 Macon, GA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://merceruniversity.wd1.myworkdayjobs.com/student/job/Macon-Campus/Archival-digitization_JR102883" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/Remote/Field-Engineer-Apprentice_R4042300-1" target="_blank">Field Engineer Apprentice</a></h3>
+                            <div class="opp-company">GE Healthcare</div>
+                            <div class="opp-details">📍 Dallas, TX</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Hardware</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Hardware
+                    </div>
+                    
+                    <a href="https://gehc.wd5.myworkdayjobs.com/GEHC_ExternalSite/job/Remote/Field-Engineer-Apprentice_R4042300-1" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://rbs.wd3.myworkdayjobs.com/rbs/job/London/Tech-Insight-Experience-for-Women---Engineering_R-00276059" target="_blank">Tech Insight Experience for Women - Engineering</a></h3>
+                            <div class="opp-company">NatWest Group</div>
+                            <div class="opp-details">📍 London, UK, Edinburgh, UK</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://rbs.wd3.myworkdayjobs.com/rbs/job/London/Tech-Insight-Experience-for-Women---Engineering_R-00276059" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://usnh.wd5.myworkdayjobs.com/Careers/job/University-of-New-Hampshire--Main-Campus/IOL-Embase-HighTech-Bound-Intern_JR8064" target="_blank">Embase Hightech Bound Intern</a></h3>
+                            <div class="opp-company">University System of New Hampshire</div>
+                            <div class="opp-details">📍 Dover, NH</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://usnh.wd5.myworkdayjobs.com/Careers/job/University-of-New-Hampshire--Main-Campus/IOL-Embase-HighTech-Bound-Intern_JR8064" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://usnh.wd5.myworkdayjobs.com/Careers/job/University-of-New-Hampshire--Main-Campus/High-Tech-Bound-Datacenter-Intern_JR8299" target="_blank">Datacenter Intern</a></h3>
+                            <div class="opp-company">University System of New Hampshire</div>
+                            <div class="opp-details">📍 Dover, NH</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-data">Data Science</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Data Science
+                    </div>
+                    
+                    <a href="https://usnh.wd5.myworkdayjobs.com/Careers/job/University-of-New-Hampshire--Main-Campus/High-Tech-Bound-Datacenter-Intern_JR8299" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://careers.itw.com/global/en/job/JR4585" target="_blank">Software Engineer Intern</a></h3>
+                            <div class="opp-company">Illinois Tool Works</div>
+                            <div class="opp-details">📍 Appleton, WI</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://careers.itw.com/global/en/job/JR4585" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://job-boards.greenhouse.io/offerup/jobs/8004171" target="_blank">Software Engineer Intern</a></h3>
+                            <div class="opp-company">OfferUp</div>
+                            <div class="opp-details">📍 Bellevue, WA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://job-boards.greenhouse.io/offerup/jobs/8004171" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://job-boards.greenhouse.io/harbingermotors/jobs/5164341007" target="_blank">Production Data Analytics Intern</a></h3>
+                            <div class="opp-company">Harbinger Motors</div>
+                            <div class="opp-details">📍 Westminster, CA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://job-boards.greenhouse.io/harbingermotors/jobs/5164341007" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://job-boards.greenhouse.io/eulerity/jobs/4689194006" target="_blank">Web Development Engineer Intern</a></h3>
+                            <div class="opp-company">Eulerity</div>
+                            <div class="opp-details">📍 NYC</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://job-boards.greenhouse.io/eulerity/jobs/4689194006" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://job-boards.greenhouse.io/togetherai/jobs/5157559007" target="_blank">Systems Research Engineer Intern - GPU Programming</a></h3>
+                            <div class="opp-company">Together AI</div>
+                            <div class="opp-details">📍 SF</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://job-boards.greenhouse.io/togetherai/jobs/5157559007" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://job-boards.greenhouse.io/togetherai/jobs/5157759007" target="_blank">Research Intern - Inference</a></h3>
+                            <div class="opp-company">Together AI</div>
+                            <div class="opp-details">📍 SF</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://job-boards.greenhouse.io/togetherai/jobs/5157759007" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://job-boards.greenhouse.io/togetherai/jobs/5157380007" target="_blank">Frontier Agents Intern</a></h3>
+                            <div class="opp-company">Together AI</div>
+                            <div class="opp-details">📍 SF</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://job-boards.greenhouse.io/togetherai/jobs/5157380007" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://job-boards.greenhouse.io/arine/jobs/6026856004" target="_blank">Full Stack Engineer Intern</a></h3>
+                            <div class="opp-company">Arine</div>
+                            <div class="opp-details">📍 Remote in USA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://job-boards.greenhouse.io/arine/jobs/6026856004" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs.ashbyhq.com/1password/d9909a9a-d941-404d-a7f2-5021670ffd2c/application" target="_blank">Developer Intern - Client Secrets Management</a></h3>
+                            <div class="opp-company">1Password</div>
+                            <div class="opp-details">📍 Remote in USA, Remote in Canada</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://jobs.ashbyhq.com/1password/d9909a9a-d941-404d-a7f2-5021670ffd2c/application" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://campbellsoup.wd5.myworkdayjobs.com/externalcareers_globalsite/job/USA---NJ---Camden/Data-Engineer---Agentic-AI---ML-Ops--Co-op-_Req-65843" target="_blank">Data Engineer Co-op</a></h3>
+                            <div class="opp-company">The Campbell's Company</div>
+                            <div class="opp-details">📍 Philadelphia, PA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://campbellsoup.wd5.myworkdayjobs.com/externalcareers_globalsite/job/USA---NJ---Camden/Data-Engineer---Agentic-AI---ML-Ops--Co-op-_Req-65843" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://campbellsoup.wd5.myworkdayjobs.com/externalcareers_globalsite/job/USA---NJ---Camden/Data-Engineer---Operational-Support--Co-op-_Req-65842" target="_blank">Data Engineer Co-op - Operational Support</a></h3>
+                            <div class="opp-company">The Campbell's Company</div>
+                            <div class="opp-details">📍 Philadelphia, PA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://campbellsoup.wd5.myworkdayjobs.com/externalcareers_globalsite/job/USA---NJ---Camden/Data-Engineer---Operational-Support--Co-op-_Req-65842" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://lumentum.wd5.myworkdayjobs.com/LITE/job/Canada---Ottawa-Bill-Leathem/Algorithms-and-Analytics-Engineering-Co-op-Intern_2026532" target="_blank">Algorithms and Analytics Engineering Co-op/Intern</a></h3>
+                            <div class="opp-company">Lumentum</div>
+                            <div class="opp-details">📍 Ottawa, ON, Canada</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://lumentum.wd5.myworkdayjobs.com/LITE/job/Canada---Ottawa-Bill-Leathem/Algorithms-and-Analytics-Engineering-Co-op-Intern_2026532" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://cibc.wd3.myworkdayjobs.com/campus/job/Toronto-ON/Data-Analytics-Associate-Co-op_2612757" target="_blank">Data Analytics Co-op</a></h3>
+                            <div class="opp-company">CIBC</div>
+                            <div class="opp-details">📍 Toronto, ON, Canada</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://cibc.wd3.myworkdayjobs.com/campus/job/Toronto-ON/Data-Analytics-Associate-Co-op_2612757" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://cibc.wd3.myworkdayjobs.com/campus/job/Montral-QC/Data-Analytics-Co-op-Fall-2026---Global-Macro-and-Strategy-team---Bilingual_2612721" target="_blank">Data Analytics Co-op - Global Macro and Strategy team</a></h3>
+                            <div class="opp-company">CIBC</div>
+                            <div class="opp-details">📍 Montreal, QC, Canada</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://cibc.wd3.myworkdayjobs.com/campus/job/Montral-QC/Data-Analytics-Co-op-Fall-2026---Global-Macro-and-Strategy-team---Bilingual_2612721" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://www.tesla.com/careers/search/job/273723" target="_blank">Commercial UI Software Engineer Intern - Energy Engineering</a></h3>
+                            <div class="opp-company">Tesla</div>
+                            <div class="opp-details">📍 Palo Alto, CA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://www.tesla.com/careers/search/job/273723" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://leidos.wd5.myworkdayjobs.com/External/job/Fort-Belvoir-VA/Data-Engineer-Intern_R-00185350" target="_blank">Data Engineer Intern</a></h3>
+                            <div class="opp-company">Leidos</div>
+                            <div class="opp-details">📍 Fort Belvoir, VA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://leidos.wd5.myworkdayjobs.com/External/job/Fort-Belvoir-VA/Data-Engineer-Intern_R-00185350" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://leidos.wd5.myworkdayjobs.com/External/job/Fort-Belvoir-VA/Data-Engineer-Intern_R-00185348" target="_blank">Data Engineer Intern</a></h3>
+                            <div class="opp-company">Leidos</div>
+                            <div class="opp-details">📍 Fort Belvoir, VA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://leidos.wd5.myworkdayjobs.com/External/job/Fort-Belvoir-VA/Data-Engineer-Intern_R-00185348" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://www.tesla.com/careers/search/job/273810" target="_blank">Software Engineer Intern - Residential Energy Device Software Engineer - Energy Engineering</a></h3>
+                            <div class="opp-company">Tesla</div>
+                            <div class="opp-details">📍 Palo Alto, CA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://www.tesla.com/careers/search/job/273810" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://cat.wd5.myworkdayjobs.com/en-US/solarturbines/job/San-Diego-California/XMLNAME-2027-Internship--Gas-Compressor-Data-Analyst_R0000375786" target="_blank">Gas Compressor Data Analyst Intern</a></h3>
+                            <div class="opp-company">Solar Turbines</div>
+                            <div class="opp-details">📍 San Diego, CA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://cat.wd5.myworkdayjobs.com/en-US/solarturbines/job/San-Diego-California/XMLNAME-2027-Internship--Gas-Compressor-Data-Analyst_R0000375786" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs.lever.co/ifm-us/3eec355c-6dde-4a3e-8cdf-b2a8930d5678/apply" target="_blank">AI Research Intern</a></h3>
+                            <div class="opp-company">Institute of Foundation Models</div>
+                            <div class="opp-details">📍 Sunnyvale, CA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://jobs.lever.co/ifm-us/3eec355c-6dde-4a3e-8cdf-b2a8930d5678/apply" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs.lever.co/kepler/afe34c63-ab6d-42a6-8571-dab052ee9c41/apply" target="_blank">Embedded Software Engineer Intern</a></h3>
+                            <div class="opp-company">Kepler Communications</div>
+                            <div class="opp-details">📍 Toronto, ON, Canada</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Hardware</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Hardware
+                    </div>
+                    
+                    <a href="https://jobs.lever.co/kepler/afe34c63-ab6d-42a6-8571-dab052ee9c41/apply" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://uasys.wd5.myworkdayjobs.com/uasys/job/Fayetteville-AR/Graduate-Assistant---Data-Science-9-MONTH_R0082554-2" target="_blank">Graduate Assistant</a></h3>
+                            <div class="opp-company">University of Arkansas</div>
+                            <div class="opp-details">📍 Fayetteville, AR</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://uasys.wd5.myworkdayjobs.com/uasys/job/Fayetteville-AR/Graduate-Assistant---Data-Science-9-MONTH_R0082554-2" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://uasys.wd5.myworkdayjobs.com/UAF_External_Career_Site/job/Fayetteville-AR/Graduate-Assistant---Data-Science-9-MONTH_R0082554-1" target="_blank">Graduate Assistant</a></h3>
+                            <div class="opp-company">University of Arkansas</div>
+                            <div class="opp-details">📍 Fayetteville, AR</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://uasys.wd5.myworkdayjobs.com/UAF_External_Career_Site/job/Fayetteville-AR/Graduate-Assistant---Data-Science-9-MONTH_R0082554-1" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://sumup.com/careers/positions/8588166002?gh_jid=8588166002" target="_blank">Trade Marketing Intelligence Analyst Intern</a></h3>
+                            <div class="opp-company">SumUp</div>
+                            <div class="opp-details">📍 London, UK</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://sumup.com/careers/positions/8588166002?gh_jid=8588166002" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://ultra.wd3.myworkdayjobs.com/uiccareers/job/Austin-TX-United-States/Software-Engineer-Intern_REQ-12111" target="_blank">Software Engineer Intern</a></h3>
+                            <div class="opp-company">Ultra Intelligence and Communications</div>
+                            <div class="opp-details">📍 Austin, TX</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://ultra.wd3.myworkdayjobs.com/uiccareers/job/Austin-TX-United-States/Software-Engineer-Intern_REQ-12111" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://ultra.wd3.myworkdayjobs.com/ultra-careers/job/Austin-TX-United-States/Software-Engineer-Intern_REQ-12111-1" target="_blank">Software Engineer Intern</a></h3>
+                            <div class="opp-company">Ultra</div>
+                            <div class="opp-details">📍 Austin, TX</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://ultra.wd3.myworkdayjobs.com/ultra-careers/job/Austin-TX-United-States/Software-Engineer-Intern_REQ-12111-1" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://generalmotors.wd5.myworkdayjobs.com/en-CA/Careers_GM/job/Warren-Michigan-United-States-of-America/XMLNAME-2026-Fall-Intern---Research---Development--AI-ML_JR-202612795" target="_blank">Research and Development Intern - Research & Development: AI/ML</a></h3>
+                            <div class="opp-company">General Motors</div>
+                            <div class="opp-details">📍 Mountain View, CA, Warren, MI</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://generalmotors.wd5.myworkdayjobs.com/en-CA/Careers_GM/job/Warren-Michigan-United-States-of-America/XMLNAME-2026-Fall-Intern---Research---Development--AI-ML_JR-202612795" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs.smartrecruiters.com/NECSWS/744000131864085" target="_blank">Software Developer Apprentice</a></h3>
+                            <div class="opp-company">NEC Software Solutions</div>
+                            <div class="opp-details">📍 Bracknell, UK</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active internship opportunity.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://jobs.smartrecruiters.com/NECSWS/744000131864085" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+            
+
+            <!-- Graduate / New Grad Programs -->
+            <div class="section-title">
+                <span class="section-icon">🚀</span> Graduate & New Grad Programs
+            </div>
+            
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://fa-evdq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/11247" target="_blank">Graduate AI Analyst</a></h3>
+                            <div class="opp-company">Computershare</div>
+                            <div class="opp-details">📍 London, UK</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://fa-evdq-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/job/11247" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://apply.workable.com/leap-legal-software/j/0C6BF25348/apply" target="_blank">Junior Data Quality Analyst</a></h3>
+                            <div class="opp-company">LEAP Legal Software</div>
+                            <div class="opp-details">📍 London, UK</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://apply.workable.com/leap-legal-software/j/0C6BF25348/apply" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs.jobvite.com/isoftstone/job/oXrkAfw2?nl=1&nl=1&fr=false" target="_blank">Associate AI/ML Developer</a></h3>
+                            <div class="opp-company">iSoftStone</div>
+                            <div class="opp-details">📍 Seattle, WA, Dallas, TX, White Plains, NY</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://jobs.jobvite.com/isoftstone/job/oXrkAfw2?nl=1&nl=1&fr=false" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://job-boards.greenhouse.io/withumsmithbrown/jobs/8459137002" target="_blank">Healthcare Claims Analyst</a></h3>
+                            <div class="opp-company">Withum</div>
+                            <div class="opp-details">📍 Remote in USA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://job-boards.greenhouse.io/withumsmithbrown/jobs/8459137002" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://aep.wd1.myworkdayjobs.com/AEPCareerSite/job/New-Albany-OH/Data-Analyst_R16070" target="_blank">Data Analyst</a></h3>
+                            <div class="opp-company">American Electric Power</div>
+                            <div class="opp-details">📍 New Albany, OH</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://aep.wd1.myworkdayjobs.com/AEPCareerSite/job/New-Albany-OH/Data-Analyst_R16070" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs.smartrecruiters.com/PAConsulting/744000105679055" target="_blank">Salesforce Developer</a></h3>
+                            <div class="opp-company">PA Consulting</div>
+                            <div class="opp-details">📍 London, UK</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://jobs.smartrecruiters.com/PAConsulting/744000105679055" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://flir.wd1.myworkdayjobs.com/flircareers/job/US---Hampton-VA/Service-Repair-Technician_REQ35151" target="_blank">Service Repair Technician</a></h3>
+                            <div class="opp-company">Teledyne</div>
+                            <div class="opp-details">📍 Hampton, VA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://flir.wd1.myworkdayjobs.com/flircareers/job/US---Hampton-VA/Service-Repair-Technician_REQ35151" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs.ashbyhq.com/hyperexponential/efdb0196-5fe6-440c-bc31-750eb2e4ef23/application" target="_blank">Technology Graduate Programme</a></h3>
+                            <div class="opp-company">hyperexponential</div>
+                            <div class="opp-details">📍 London, UK</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://jobs.ashbyhq.com/hyperexponential/efdb0196-5fe6-440c-bc31-750eb2e4ef23/application" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-Maryland-Annapolis-Junction/Principal-Cyber-Software-Engineer_R10234421" target="_blank">Principal Cyber Software Engineer</a></h3>
+                            <div class="opp-company">Northrop Grumman</div>
+                            <div class="opp-details">📍 Aurora, CO, Morrisville, NC, Annapolis Junction, MD, San Antonio, TX</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-Maryland-Annapolis-Junction/Principal-Cyber-Software-Engineer_R10234421" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-California-San-Diego/Software-Engineer-Principal-Software-Engineer---Data-Analyst_R10234157" target="_blank">Software Engineer/Principal Software Engineer - Data Analyst</a></h3>
+                            <div class="opp-company">Northrop Grumman</div>
+                            <div class="opp-details">📍 Escondido, CA, Palmdale, CA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-California-San-Diego/Software-Engineer-Principal-Software-Engineer---Data-Analyst_R10234157" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-Virginia-Dulles/Software-Development-Engineers--Level-2-or-3-_R10236310" target="_blank">Software Development Engineers - Level 2 or 3</a></h3>
+                            <div class="opp-company">Northrop Grumman</div>
+                            <div class="opp-details">📍 Dulles, VA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-Virginia-Dulles/Software-Development-Engineers--Level-2-or-3-_R10236310" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-California-San-Diego/Software-Engineer-Principal-Software-Engineer---JAVA_R10234156" target="_blank">Software Engineer/Principal Software Engineer - Java</a></h3>
+                            <div class="opp-company">Northrop Grumman</div>
+                            <div class="opp-details">📍 Escondido, CA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/job/United-States-California-San-Diego/Software-Engineer-Principal-Software-Engineer---JAVA_R10234156" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://selinc.wd1.myworkdayjobs.com/SEL/job/Washington---Pullman/Associate-Hardware-Engineer_2025-17988" target="_blank">Associate Hardware Engineer</a></h3>
+                            <div class="opp-company">Schweitzer Engineering Laboratories</div>
+                            <div class="opp-details">📍 Moscow, ID</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Hardware</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Hardware
+                    </div>
+                    
+                    <a href="https://selinc.wd1.myworkdayjobs.com/SEL/job/Washington---Pullman/Associate-Hardware-Engineer_2025-17988" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://tencent.wd1.myworkdayjobs.com/Tencent_Careers/job/UK-London/XMLNAME-3D-Model-and-Scene-Generation-Algorithm-Researcher--2026-PhD-Graduate_R107513-1" target="_blank">3D Model and Scene Generation Algorithm Researcher</a></h3>
+                            <div class="opp-company">Tencent</div>
+                            <div class="opp-details">📍 London, UK</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://tencent.wd1.myworkdayjobs.com/Tencent_Careers/job/UK-London/XMLNAME-3D-Model-and-Scene-Generation-Algorithm-Researcher--2026-PhD-Graduate_R107513-1" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://guidehouse.wd1.myworkdayjobs.com/external/job/US---VA-Sterling/Border-Security-AI-ML-Engineer_40006" target="_blank">Border Security AI/ML Engineer</a></h3>
+                            <div class="opp-company">Guidehouse</div>
+                            <div class="opp-details">📍 Dulles, VA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://guidehouse.wd1.myworkdayjobs.com/external/job/US---VA-Sterling/Border-Security-AI-ML-Engineer_40006" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://nidec.wd1.myworkdayjobs.com/nidec/job/North-AmericaUSAMissouriSt-Louis---WPE-MO/Application-Engineer-I_R0015972" target="_blank">Application Engineer 1</a></h3>
+                            <div class="opp-company">Nidec</div>
+                            <div class="opp-details">📍 St. Louis, MO</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://nidec.wd1.myworkdayjobs.com/nidec/job/North-AmericaUSAMissouriSt-Louis---WPE-MO/Application-Engineer-I_R0015972" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://umd.wd1.myworkdayjobs.com/UMCP/job/University-of-Maryland-College-Park/Faculty-Assistant-3_JR101888-1" target="_blank">Faculty Assistant-3</a></h3>
+                            <div class="opp-company">University of Maryland - College Park</div>
+                            <div class="opp-details">📍 Hyattsville, MD</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://umd.wd1.myworkdayjobs.com/UMCP/job/University-of-Maryland-College-Park/Faculty-Assistant-3_JR101888-1" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://draftkings.wd1.myworkdayjobs.com/Employee_Referral_Portal/job/Boston-MA/Analyst-I_JR14374" target="_blank">Analyst 1 - Casino Analytics</a></h3>
+                            <div class="opp-company">DraftKings</div>
+                            <div class="opp-details">📍 Boston, MA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://draftkings.wd1.myworkdayjobs.com/Employee_Referral_Portal/job/Boston-MA/Analyst-I_JR14374" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://shawinc.wd1.myworkdayjobs.com/External/job/Shaw-Plant-72-900-VD-Parrot-Parkway-Dalton-GA-30721-USA/Analytics-Engineer_R-152814" target="_blank">Analytics Engineer</a></h3>
+                            <div class="opp-company">Shaw Industries Group</div>
+                            <div class="opp-details">📍 Calhoun, GA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://shawinc.wd1.myworkdayjobs.com/External/job/Shaw-Plant-72-900-VD-Parrot-Parkway-Dalton-GA-30721-USA/Analytics-Engineer_R-152814" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://homedepot.wd5.myworkdayjobs.com/careerdepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Data-Analyst---Supply-Chain_Req181388-1" target="_blank">Data Analyst - Supply Chain</a></h3>
+                            <div class="opp-company">The Home Depot</div>
+                            <div class="opp-details">📍 Atlanta, GA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://homedepot.wd5.myworkdayjobs.com/careerdepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Data-Analyst---Supply-Chain_Req181388-1" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Allen-TX-TX139/Embedded-Software-Engineer---Modern-C-----Linux_R64714" target="_blank">Embedded Software Engineer - Modern C++ - Linux</a></h3>
+                            <div class="opp-company">Motorola</div>
+                            <div class="opp-details">📍 Allen, TX</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Hardware</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Hardware
+                    </div>
+                    
+                    <a href="https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Allen-TX-TX139/Embedded-Software-Engineer---Modern-C-----Linux_R64714" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://wellington.wd5.myworkdayjobs.com/external/job/Boston-MA-United-States/Investment-Analyst_R92755-2" target="_blank">Investment Analyst</a></h3>
+                            <div class="opp-company">Wellington Management</div>
+                            <div class="opp-details">📍 Boston, MA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-data">Data Science</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Data Science
+                    </div>
+                    
+                    <a href="https://wellington.wd5.myworkdayjobs.com/external/job/Boston-MA-United-States/Investment-Analyst_R92755-2" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://careers.itw.com/global/en/job/JR7595" target="_blank">Product Support Engineer</a></h3>
+                            <div class="opp-company">Illinois Tool Works</div>
+                            <div class="opp-details">📍 Norwood, MA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Product</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Product
+                    </div>
+                    
+                    <a href="https://careers.itw.com/global/en/job/JR7595" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://careers.varsitybrands.com/global/en/job/JR113366" target="_blank">Software Engineer</a></h3>
+                            <div class="opp-company">Varsity Brands</div>
+                            <div class="opp-details">📍 Farmers Branch, TX</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://careers.varsitybrands.com/global/en/job/JR113366" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://careers.itw.com/global/en/job/JR6437" target="_blank">Field Service Engineer</a></h3>
+                            <div class="opp-company">Illinois Tool Works</div>
+                            <div class="opp-details">📍 Ohio</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Hardware</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Hardware
+                    </div>
+                    
+                    <a href="https://careers.itw.com/global/en/job/JR6437" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Tukwila-WA/Associate-or-Mid-Level-Software-Engineer_JR2026514062-1" target="_blank">Software Engineer Associate</a></h3>
+                            <div class="opp-company">The Boeing Company</div>
+                            <div class="opp-details">📍 Tukwila, WA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Tukwila-WA/Associate-or-Mid-Level-Software-Engineer_JR2026514062-1" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://www.equipmentshare.com/careers/openings/?gh_jid=8003299" target="_blank">Analytics Engineer</a></h3>
+                            <div class="opp-company">EquipmentShare</div>
+                            <div class="opp-details">📍 Columbia, MO</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://www.equipmentshare.com/careers/openings/?gh_jid=8003299" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://job-boards.greenhouse.io/atlassand/jobs/8589983002" target="_blank">AI Developer</a></h3>
+                            <div class="opp-company">Atlas Energy Solutions</div>
+                            <div class="opp-details">📍 Austin, TX</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://job-boards.greenhouse.io/atlassand/jobs/8589983002" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://about.nextdoor.com/careers-list/?gh_jid=8003675" target="_blank">Measurement Analyst</a></h3>
+                            <div class="opp-company">Nextdoor</div>
+                            <div class="opp-details">📍 Chicago, IL</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://about.nextdoor.com/careers-list/?gh_jid=8003675" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://about.nextdoor.com/careers-list/?gh_jid=8003527" target="_blank">Measurement Analyst</a></h3>
+                            <div class="opp-company">Nextdoor</div>
+                            <div class="opp-details">📍 SF</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://about.nextdoor.com/careers-list/?gh_jid=8003527" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://job-boards.greenhouse.io/inversionspace/jobs/4705511005" target="_blank">Autonomy Engineer 1 - Arc Vehicle</a></h3>
+                            <div class="opp-company">Inversion Space</div>
+                            <div class="opp-details">📍 Culver City, CA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Hardware</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Hardware
+                    </div>
+                    
+                    <a href="https://job-boards.greenhouse.io/inversionspace/jobs/4705511005" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210758137" target="_blank">Anaplan Model Builder - Associate</a></h3>
+                            <div class="opp-company">JP Morgan Chase</div>
+                            <div class="opp-details">📍 NYC</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/210758137" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Global-Spread-Products---In-Business-Risk---Trading---Analyst_26970111" target="_blank">Global Spread Products Analyst - In-Business Risk / Trading</a></h3>
+                            <div class="opp-company">Citi</div>
+                            <div class="opp-details">📍 NYC</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-data">Data Science</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Data Science
+                    </div>
+                    
+                    <a href="https://citi.wd5.myworkdayjobs.com/2/job/New-York-New-York-United-States/Global-Spread-Products---In-Business-Risk---Trading---Analyst_26970111" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://globalhr.wd5.myworkdayjobs.com/rec_rtx_ext_gateway/job/US-IA-CEDAR-RAPIDS-137--855-35Th-St-NE--BLDG-137/Software-Engineer-I--Onsite-_01851415-1" target="_blank">Software Engineer 1</a></h3>
+                            <div class="opp-company">RTX</div>
+                            <div class="opp-details">📍 Cedar Rapids, IA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://globalhr.wd5.myworkdayjobs.com/rec_rtx_ext_gateway/job/US-IA-CEDAR-RAPIDS-137--855-35Th-St-NE--BLDG-137/Software-Engineer-I--Onsite-_01851415-1" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://starfish.wd501.myworkdayjobs.com/Careers/job/Schriever-SFB-CO/DTS-SimStim-Linux-Systems-Operator_R1140" target="_blank">DTS Simstim Linux Systems Operator</a></h3>
+                            <div class="opp-company">Torch Technologies</div>
+                            <div class="opp-details">📍 Colorado Springs, CO</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://starfish.wd501.myworkdayjobs.com/Careers/job/Schriever-SFB-CO/DTS-SimStim-Linux-Systems-Operator_R1140" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://careers.tranetechnologies.com/global/en/job/JR-7562" target="_blank">Associate Product Engineer</a></h3>
+                            <div class="opp-company">Trane Technologies</div>
+                            <div class="opp-details">📍 Columbia, SC</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://careers.tranetechnologies.com/global/en/job/JR-7562" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://hcal.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2204" target="_blank">Principal Applied Scientist - Advanced Driver-Assistance Systems Engineering Department</a></h3>
+                            <div class="opp-company">Subaru</div>
+                            <div class="opp-details">📍 Michigan</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://hcal.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2204" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs.nassco.com/job/San-Diego-Human-Resources-Data-Analyst,-I-CA-92113/1399579700/?ats=successfactors" target="_blank">Human Resources Data Analyst</a></h3>
+                            <div class="opp-company">General Dynamics</div>
+                            <div class="opp-details">📍 San Diego, CA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://jobs.nassco.com/job/San-Diego-Human-Resources-Data-Analyst,-I-CA-92113/1399579700/?ats=successfactors" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://www.metacareers.com/jobs/1468691051611430" target="_blank">Data Engineer – University Grad - Product Analytics</a></h3>
+                            <div class="opp-company">Meta</div>
+                            <div class="opp-details">📍 Menlo Park, CA, NYC, Bellevue, WA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://www.metacareers.com/jobs/1468691051611430" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://external-canoncareers.icims.com/jobs/34518/job?mobile=true&needsRedirect=false" target="_blank">Field Service Engineer 1 - Semiconductor</a></h3>
+                            <div class="opp-company">Canon</div>
+                            <div class="opp-details">📍 Irvine, CA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Hardware</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Hardware
+                    </div>
+                    
+                    <a href="https://external-canoncareers.icims.com/jobs/34518/job?mobile=true&needsRedirect=false" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://careers-blackhawknetwork.icims.com/jobs/26648/job?mobile=true&needsRedirect=false" target="_blank">Software Engineer</a></h3>
+                            <div class="opp-company">Blackhawk Network Holdings</div>
+                            <div class="opp-details">📍 Coppell, TX, SF, Dallas, TX, Portland, ME</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://careers-blackhawknetwork.icims.com/jobs/26648/job?mobile=true&needsRedirect=false" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs.smartrecruiters.com/SmithsGroup2/744000131915694" target="_blank">Graduate Software Engineer - Data - Analytics</a></h3>
+                            <div class="opp-company">Smiths Detection Group</div>
+                            <div class="opp-details">📍 Birmingham, UK</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://jobs.smartrecruiters.com/SmithsGroup2/744000131915694" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs.smartrecruiters.com/Sandisk/744000131987189" target="_blank">System Product Engineer New Grad</a></h3>
+                            <div class="opp-company">Sandisk</div>
+                            <div class="opp-details">📍 Milpitas, CA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://jobs.smartrecruiters.com/Sandisk/744000131987189" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs-challp.icims.com/jobs/7697/job?mobile=true&needsRedirect=false" target="_blank">Engineering Technician - Bridge Team</a></h3>
+                            <div class="opp-company">CHA Consulting</div>
+                            <div class="opp-details">📍 Remote in USA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://jobs-challp.icims.com/jobs/7697/job?mobile=true&needsRedirect=false" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://relx.wd3.myworkdayjobs.com/en-US/RiskSolutions/job/Colorado/Software-Engineer-I_R114780" target="_blank">Software Engineer 1</a></h3>
+                            <div class="opp-company">LexisNexis Risk Solutions</div>
+                            <div class="opp-details">📍 Colorado</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://relx.wd3.myworkdayjobs.com/en-US/RiskSolutions/job/Colorado/Software-Engineer-I_R114780" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/Malvern---Lancaster/Product-Analyst_R_319429" target="_blank">Product Analyst - Insurance</a></h3>
+                            <div class="opp-company">Marsh & McLennan</div>
+                            <div class="opp-details">📍 Malvern, PA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-data">Data Science</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Data Science
+                    </div>
+                    
+                    <a href="https://mmc.wd1.myworkdayjobs.com/en-US/MMC/job/Malvern---Lancaster/Product-Analyst_R_319429" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://job-boards.greenhouse.io/anaplan/jobs/8579820002" target="_blank">Associate Backend Software Engineer - Python</a></h3>
+                            <div class="opp-company">Anaplan</div>
+                            <div class="opp-details">📍 Manchester, UK</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://job-boards.greenhouse.io/anaplan/jobs/8579820002" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://career-schwab.icims.com/jobs/122801/job?mobile=true&needsRedirect=false" target="_blank">Data and Rep Technology Associate</a></h3>
+                            <div class="opp-company">Charles Schwab</div>
+                            <div class="opp-details">📍 Southlake, TX</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://career-schwab.icims.com/jobs/122801/job?mobile=true&needsRedirect=false" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://careers-gdeb.icims.com/jobs/19443/job?mobile=true&needsRedirect=false" target="_blank">Main Propulsion Motor Drives - Multiple Teams</a></h3>
+                            <div class="opp-company">General Dynamics</div>
+                            <div class="opp-details">📍 Groton, CT</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://careers-gdeb.icims.com/jobs/19443/job?mobile=true&needsRedirect=false" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://www.alphasights.com/careers/open-roles?gh_jid=7995035" target="_blank">Graduate Product Analyst</a></h3>
+                            <div class="opp-company">AlphaSights</div>
+                            <div class="opp-details">📍 London, UK</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-data">Data Science</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Data Science
+                    </div>
+                    
+                    <a href="https://www.alphasights.com/careers/open-roles?gh_jid=7995035" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://careers.phillips66.com/job/Houston-Advisor-I,-Product-Optimization-(Data-Science)-TX-77042/1383744700/?ats=successfactors" target="_blank">Advisor 1 - Data Science - Product Optimization</a></h3>
+                            <div class="opp-company">Phillips 66</div>
+                            <div class="opp-details">📍 Houston, TX</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://careers.phillips66.com/job/Houston-Advisor-I,-Product-Optimization-(Data-Science)-TX-77042/1383744700/?ats=successfactors" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://www.google.com/about/careers/applications/jobs/results/87682526201422534" target="_blank">Artificial Intelligence Software Developer - Android XR - Application Compatibility</a></h3>
+                            <div class="opp-company">Google</div>
+                            <div class="opp-details">📍 San Jose, CA, Kitchener, ON, Canada</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-software">Software Engineering</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> Software Engineering
+                    </div>
+                    
+                    <a href="https://www.google.com/about/careers/applications/jobs/results/87682526201422534" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs.lever.co/rws/5bd8381a-0dd4-4ebb-83e4-05300c55cd7a/apply" target="_blank">Speech AI Evaluation Specialist</a></h3>
+                            <div class="opp-company">RWS</div>
+                            <div class="opp-details">📍 Remote in USA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://jobs.lever.co/rws/5bd8381a-0dd4-4ebb-83e4-05300c55cd7a/apply" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://hdhl.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/1006302" target="_blank">Junior Geoscientist</a></h3>
+                            <div class="opp-company">Stantec</div>
+                            <div class="opp-details">📍 Ottawa, ON, Canada</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://hdhl.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/1006302" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs.lincolnfinancial.com/job/Charlotte-Associate,-Actuarial-Data-Engineer-NC-28201/1394446300/?ats=successfactors" target="_blank">Associate – Actuarial Data Engineer</a></h3>
+                            <div class="opp-company">Lincoln Financial</div>
+                            <div class="opp-details">📍 Villanova, PA, Charlotte, NC, Omaha, NE, Greensboro, NC, Fort Wayne, IN</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://jobs.lincolnfinancial.com/job/Charlotte-Associate,-Actuarial-Data-Engineer-NC-28201/1394446300/?ats=successfactors" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://amazon.jobs/en/jobs/10438958/data-scientist-i-demand-forecasting" target="_blank">Data Scientist 1 - Demand Forecasting</a></h3>
+                            <div class="opp-company">Amazon</div>
+                            <div class="opp-details">📍 Bellevue, WA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://amazon.jobs/en/jobs/10438958/data-scientist-i-demand-forecasting" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="opp-title"><a href="https://jobs.lever.co/autoroboto/4cd54435-b29a-4074-9954-d8704c809219/apply" target="_blank">Operations Associate - Data Collection</a></h3>
+                            <div class="opp-company">Autoroboto</div>
+                            <div class="opp-details">📍 Mountain View, CA</div>
+                        </div>
+                    </div>
+                    <div class="opp-badges">
+                        <span class="badge badge-ai">AI / ML</span>
+                        <span class="badge badge-score ">Match Score: 7.0/10</span>
+                        
+                    </div>
+                    <p class="opp-description">Active graduate role.</p>
+                    
+                    <div class="opp-skills">
+                        <strong>Skills Match:</strong> AI / ML
+                    </div>
+                    
+                    <a href="https://jobs.lever.co/autoroboto/4cd54435-b29a-4074-9954-d8704c809219/apply" class="apply-btn" target="_blank">Apply Now</a>
+                </div>
+                
+            
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Sent by <strong>Opportunity Hunter Agent</strong>.<br>
+            Running autonomously on GitHub Actions daily.</p>
+            <p>To modify your career profile or resume, update the <code>resume.md</code> file in your GitHub repository.</p>
+        </div>
+    </div>
+</body>
+</html>
