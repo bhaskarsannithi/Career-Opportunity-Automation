@@ -1,4 +1,4 @@
-# AI Opportunity Hunter
+# Career Opportunity Automation
 
 An autonomous AI agent that discovers, filters, matches, and emails daily tech opportunities (internships, graduate programs, and free certifications) directly to your Gmail. 
 
